@@ -9,7 +9,7 @@ Made for **WoW: Forever** (client 1.60.1, Interface 16001). It only shows for a 
 - Every extra swing is counted. An extra swing within 0.4 sec of the last one is **chained**, and your **best chain** is kept per fight and per session.
 - Each proc is tallied under the weapon type in your main hand. With an axe, polearm, mace or staff the box says what Weaponmaster gives that weapon instead.
 - After combat: the extra swings' share of your damage and their average, from Blizzard's own damage meter, when the meter lists them on their own line.
-- Extra swings are instant and can't be wasted, so there is no wasted count here. Learn mode (`/swing learn`) records what the client fires, so the spell ID and meter line can be checked in game.
+- Extra swings are instant and can't be wasted, so there is no wasted count here. Learn mode (`/swst learn`) records what the client fires, so the spell ID and meter line can be checked in game.
 
 Damage and healing numbers are never guessed: in combat the game keeps them secret from addons, so they are read from Blizzard's own meter once the fight ends. If a number can't be read, the box says so.
 
@@ -25,15 +25,15 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 - Blizzard sounds and textures only
 
 ## Slash commands
-- `/swing` (or `/swingstate`): help
-- `/swing test`: 10-second preview of the proc look
-- `/swing lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
-- `/swing sound every|spend|record|off`, `/swing soundfile theme|<name>`
-- `/swing fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
-- `/swing meter`: what the damage meter shows for your last fight
-- `/swing relearn`: forget the spell IDs the addon learned by itself (it finds them again on the next proc)
-- `/swing learn`, `learn show`, `learn clear`: learn mode, records spell IDs, buffs and meter lines
-- `/swing theme`, `debug`, `report`, `reset` (clears the session)
+- `/swst` (or `/swingstate`): help
+- `/swst test`: 10-second preview of the proc look
+- `/swst lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
+- `/swst sound every|spend|record|off`, `/swst soundfile theme|<name>`
+- `/swst fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
+- `/swst meter`: what the damage meter shows for your last fight
+- `/swst relearn`: forget the spell IDs the addon learned by itself (it finds them again on the next proc)
+- `/swst learn`, `learn show`, `learn clear`: learn mode, records spell IDs, buffs and meter lines
+- `/swst theme`, `debug`, `report`, `reset` (clears the session)
 
 ## Development
 `tests/run.sh <path to wow-ui-source, forever branch>` runs `luac -p`, luacheck, the locale check, the mock-client tests and the checks against Blizzard's Forever API docs.

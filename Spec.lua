@@ -3,7 +3,7 @@
 -- Forever's talent (wowforeverbuilder, client text): Weaponmaster gives each weapon its own bonus. Sword: successful
 -- melee attacks have a 1-5% chance to trigger an extra attack. Axe/Polearm: +1-5% crit. Mace/Staff: ignore 3-15% armor.
 -- Client data (wago.tools db2, build 1.60.1.71037): Weaponmaster 12281 triggers 1257049 "Sword Specialization", an
--- extra-attacks effect: the same shape as Windfury's proc spell that Gale Count counts. Learn mode (/swing learn)
+-- extra-attacks effect: the same shape as Windfury's proc spell that Gale Count counts. Learn mode (/swst learn)
 -- records what the client really fires, so the spell ID and meter line can be confirmed in game.
 --
 -- What it counts: extra swings, chained swings (an extra swing that procs another), the longest chain, and which
@@ -15,7 +15,7 @@ ns.SPEC = S
 
 S.id, S.title, S.class, S.specSkillLine = "SwingState", "Swing State", "WARRIOR", 26
 S.global, S.db = "KennySwingState", "KennySwingStateDB"
-S.slash = { "/swing", "/swingstate" }
+S.slash = { "/swst", "/swingstate" }
 S.frameIcon = "Interface\\Icons\\Ability_MeleeDamage"
 S.PROC = { 1257049 }
 S.proc = { casts = S.PROC, instant = true, learnCast = "name", castNames = { ["Sword Specialization"] = true, ["Weaponmaster"] = true } }
@@ -25,7 +25,7 @@ S.meter = { type = "damage", main = "swing", avgOf = "gained", mainName = L["Ext
   groups = { { key = "swing", label = L["Extra swings"], ids = S.PROC } } }
 S.text = { up = L["EXTRA SWING!"], spent = L["EXTRA SWING!"], wasted = L["EXTRA SWING!"], waiting = L["Waiting for Weaponmaster..."],
   gainedL = L["extra swings"], spentL = L["chained"], classOnly = L["this box only shows on a Warrior."],
-  noLine = L["Extra swings share Auto Attack's meter line: counting procs only."] }
+  noLine = L["No extra-swing meter line: counting procs only."] }
 S.sounds = { rend = 568003, shout = 568028, thunder = 569222 }
 S.theme = { frame = "B08455", title = "F2DDC0", accent = "C0392B", bg = { 0.06, 0.03, 0.02 }, sound = 568003, order = { 26, 256, 257 },
   trees = { [26] = { accent = "C0392B", sound = 568003 }, [256] = { accent = "FF5A1F", sound = 568812 },
@@ -70,13 +70,13 @@ function S.OnProcCast(E)
 end
 
 function S.CountsLine(_, t)
-  return ("%d %s, %d %s, %s %d"):format(t.gained or 0, L["extra swings"], t.chained or 0, L["chained"], L["best chain"], t.chain or 0)
+  return ("%d %s, %d %s, %s %d"):format(t.gained or 0, L["swings"], t.chained or 0, L["chained"], L["chain"], t.chain or 0)
 end
 
 function S.FightLine(E)
   if S.main and S.mainBonus ~= "swing" then
-    return ("|cffff8040%s:|r %s"):format(S.main, S.mainBonus == "crit" and L["Weaponmaster gives crit, not extra swings"]
-      or L["Weaponmaster gives armor penetration, not extra swings"])
+    return ("|cffff8040%s:|r %s"):format(S.main, S.mainBonus == "crit" and L["crit, not swings"]
+      or L["armor, not swings"])
   end
   local s = E.Session()
   local parts = {}
