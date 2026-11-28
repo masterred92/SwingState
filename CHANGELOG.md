@@ -8,4 +8,5 @@
 - Extra swing share and average after every fight.
 - Learn mode for checking spell IDs and meter lines.
 - Detection picks itself at login and every pull: the Weaponmaster buff when the game lets addons read it, else the proc's own cast event or the extra attack's cast time or cost; `/swing debug` shows which one is in use.
+- Auto-learn: on the first proc the addon matches the real buff or cast by name and behaviour, saves its spell ID and uses it from then on; the built-in IDs stay as fallbacks. `/swing relearn` forgets what it learned.
 - Fight and session counts, idle fade, compact mode, click-through, right-click menu and learn mode.

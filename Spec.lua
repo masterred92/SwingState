@@ -18,7 +18,7 @@ S.global, S.db = "KennySwingState", "KennySwingStateDB"
 S.slash = { "/swing", "/swingstate" }
 S.frameIcon = "Interface\\Icons\\Ability_MeleeDamage"
 S.PROC = { 1257049 }
-S.proc = { casts = S.PROC, instant = true }
+S.proc = { casts = S.PROC, instant = true, learnCast = "name", castNames = { ["Sword Specialization"] = true, ["Weaponmaster"] = true } }
 S.events = { "PLAYER_EQUIPMENT_CHANGED" }
 S.counters = { "chained", "chain" }
 S.meter = { type = "damage", main = "swing", avgOf = "gained", mainName = L["Extra swings"],

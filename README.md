@@ -20,6 +20,7 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 - Extra swing share and average after every fight
 - Learn mode for checking spell IDs and meter lines
 - Fight and session counts, saved between sessions (`KennySwingStateDB`)
+- Finds its own spell IDs: on the first proc it matches the real buff or cast by name and behaviour and saves it, so nothing needs setting up
 - Idle fade, compact strip, click-through when locked, right-click quick menu
 - Blizzard sounds and textures only
 
@@ -30,7 +31,8 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 - `/swing sound every|spend|record|off`, `/swing soundfile theme|<name>`
 - `/swing fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
 - `/swing meter`: what the damage meter shows for your last fight
-- `/swing learn`, `learn show`, `learn clear`: records spell IDs, buffs and meter lines for checking in game
+- `/swing relearn`: forget the spell IDs the addon learned by itself (it finds them again on the next proc)
+- `/swing learn`, `learn show`, `learn clear`: learn mode, records spell IDs, buffs and meter lines
 - `/swing theme`, `debug`, `report`, `reset` (clears the session)
 
 ## Development
