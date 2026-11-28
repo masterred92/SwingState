@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: Swing State
+## Notes: Weaponmaster counter for Arms Warriors: flashes EXTRA SWING! on every sword proc, counts chained swings and your longest chain, tallies procs per weapon type, then the extra swings' share from the game's own damage meter. Blizzard sounds and textures only.
+## Author: Kenny
+## Version: 1.0.0
+## SavedVariables: KennySwingStateDB
+## X-License: MIT
+## IconTexture: Interface\AddOns\SwingState\media\icon
+## X-Category: Combat
+## X-Website: https://github.com/masterred92/SwingState
+
+Libs\KennyShared\Compat.lua
+Libs\KennyShared\Core.lua
+Libs\KennyShared\Hub.lua
+Locales\enUS.lua
+Spec.lua
+Engine.lua
+Frame.lua
