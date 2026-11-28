@@ -9,6 +9,7 @@
 ## X-Category: Combat
 ## X-Website: https://github.com/masterred92/SwingState
 ## X-Curse-Project-ID: 1837938
+## X-Wago-ID: XKqEYlKy
 
 Libs\KennyShared\Compat.lua
 Libs\KennyShared\Core.lua
