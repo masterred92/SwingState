@@ -22,7 +22,7 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 - Fight and session counts, saved between sessions (`KennySwingStateDB`)
 - Finds its own spell IDs: on the first proc it matches the real buff or cast by name and behaviour and saves it, so nothing needs setting up
 - Idle fade, compact strip, click-through when locked, right-click quick menu
-- Blizzard sounds and textures only
+- The box icon is original art made for this addon by Kenny's team. Sounds and the in-game frame textures are Blizzard's.
 
 ## Slash commands
 - `/swst` (or `/swingstate`): help

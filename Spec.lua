@@ -69,6 +69,7 @@ function S.OnProcCast(E)
   if s and chain > (s.chain or 0) then s.chain = chain end
 end
 
+function S.CountText(_, t) return tostring(t.gained or 0) end
 function S.CountsLine(_, t)
   return ("%d %s, %d %s, %s %d"):format(t.gained or 0, L["swings"], t.chained or 0, L["chained"], L["chain"], t.chain or 0)
 end
@@ -80,8 +81,10 @@ function S.FightLine(E)
   end
   local s = E.Session()
   local parts = {}
-  for name, n in pairs(s and s.byType or {}) do parts[#parts + 1] = ("%s %d"):format(name, n) end
-  table.sort(parts)
-  return ("|cffffd100%s:|r %s"):format(L["By weapon"], #parts > 0 and table.concat(parts, ", ") or (S.main or "-"))
+  for name, n in pairs(s and s.byType or {}) do parts[#parts + 1] = { name, n } end
+  table.sort(parts, function(a, b) return a[2] == b[2] and a[1] < b[1] or a[2] > b[2] end)
+  local shown = {}
+  for i = 1, math.min(2, #parts) do shown[i] = ("%s %d"):format(parts[i][1], parts[i][2]) end
+  return ("|cffffd100%s:|r %s"):format(L["By weapon"], #shown > 0 and table.concat(shown, ", ") or (S.main or "-"))
 end
 function S.StateLines() return { "main hand: " .. tostring(S.main) .. " (" .. tostring(S.mainBonus) .. ")" } end

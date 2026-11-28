@@ -26,7 +26,7 @@ Nothing is guessed: damage and healing come from Blizzard's own meter after the 
 - Fight and session counts that survive a reload
 - Finds its own spell IDs on the first proc (by name and behaviour) and remembers them, nothing to set up
 - Idle fade, compact strip, click-through and a right-click quick menu
-- Blizzard sounds and textures only, no libraries to install
+- The box icon is original art made for this addon by Kenny's team. Sounds and the in-game frame textures are Blizzard's. No libraries to install.
 
 ### Slash commands
 - `/swst` (or `/swingstate`): help
