@@ -31,7 +31,7 @@ Nothing is guessed: damage and healing come from Blizzard's own meter after the 
 ### Slash commands
 - `/swst` (or `/swingstate`): help
 - `/swst test`: 10-second preview of the proc look
-- `/swst lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
+- `/swst lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size [w] [h]`, `show` / `hide`
 - `/swst sound every|spend|record|off`, `/swst soundfile theme|<name>`
 - `/swst fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
 - `/swst meter`: what the damage meter shows for your last fight
